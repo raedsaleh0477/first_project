@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>غريبة وهيل | فاتورة واتساب</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="غريبة وهيل | منتجات الأسر المنتجة – إرسال الطلب كفاتورة عبر واتساب">
+
+<style>
+  :root{
+    --pink:#ff4fa3;
+    --pink2:#ff86c8;
+    --blue:#8fd3ff;
+    --ink:#111;
+    --muted:#555;
+    --card:#ffffff;
+    --shadow:0 16px 36px rgba(0,0,0,.12);
+    --r:24px;
+  }
+
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family:system-ui, Tahoma, Arial;
+    background:
+      radial-gradient(900px 400px at 20% 0%, rgba(255,79,163,.18), transparent 60%),
+      radial-gradient(900px 400px at 80% 10%, rgba(143,211,255,.18), transparent 60%),
+      #fff;
+    color:var(--ink);
+    display:flex;
+    flex-direction:column;
+    position:relative;
+    overflow-x:hidden;
+  }
+
+  /* ===== Header ===== */
+  .gh-header{
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    padding: 14px 16px;
+    background: linear-gradient(135deg, rgba(255,79,163,.85), rgba(143,211,255,.75));
+    border-bottom: 1px solid rgba(255,255,255,.45);
+    backdrop-filter: blur(10px);
+  }
+
+  .gh-header .inner{
+    max-width:1100px;
+    margin:auto;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+  }
+
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-weight:1000;
+    font-size:20px;
+  }
+
+  .brand .logo{
+    width:42px;height:42px;
+    border-radius:16px;
+    background: conic-gradient(from 220deg, var(--pink), var(--pink2), var(--blue), #fff, var(--pink));
+    border: 1px solid rgba(255,255,255,.6);
+    box-shadow: 0 12px 28px rgba(0,0,0,.14);
+  }
+
+  .nav{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    align-items:center;
+  }
+
+  .nav a{
+    text-decoration:none;
+    color:#111;
+    font-weight:900;
+    background:rgba(255,255,255,.45);
+    padding:8px 12px;
+    border-radius:14px;
+    border:1px solid rgba(255,255,255,.35);
+  }
+
+  .icons{
+    display:flex;
+    gap:8px;
+    align-items:center;
+  }
+
+  .iconBtn{
+    border:0;
+    cursor:pointer;
+    border-radius:14px;
+    padding:9px 10px;
+    font-weight:1000;
+    background:rgba(255,255,255,.55);
+    border:1px solid rgba(255,255,255,.4);
+    box-shadow:0 10px 22px rgba(0,0,0,.10);
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+
+  .badgeCount{
+    min-width:24px;
+    height:24px;
+    border-radius:999px;
+    background:#fff;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    font-size:13px;
+    font-weight:1000;
+  }
+
+  /* ===== زخارف ===== */
+  .bg{
+    position:absolute;
+    width:260px;height:260px;
+    border-radius:50%;
+    filter:blur(70px);
+    opacity:.33;
+    z-index:0;
+  }
+  .bg.left{background:var(--pink2);left:-100px;top:340px}
+  .bg.right{background:var(--blue);right:-100px;top:470px}
+
+  /* ===== مزايا جانبية ===== */
+  .side{
+    position:absolute;
+    top:330px;
+    width:170px;
+    font-weight:1000;
+    z-index:1;
+  }
+  .side.left{left:18px}
+  .side.right{right:18px}
+  .side div{
+    background:rgba(255,255,255,.72);
+    margin-bottom:14px;
+    padding:10px 12px;
+    border-radius:14px;
+    box-shadow:0 10px 24px rgba(0,0,0,.08);
+    opacity:.85;
+  }
+
+  main{
+    max-width:1100px;
+    margin:auto;
+    padding:26px 16px 170px;
+    flex:1;
+    position:relative;
+    z-index:2;
+  }
+
+  h1{font-size:28px;margin:10px 0 8px}
+  p{color:var(--muted);line-height:1.9;margin:0 0 10px}
+
+  /* ===== المنتجات ===== */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:24px;
+    margin-top:22px;
+  }
+
+  .card{
+    background:var(--card);
+    border-radius:var(--r);
+    padding:24px;
+    box-shadow:var(--shadow);
+    text-align:center;
+    position:relative;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 22px 44px rgba(0,0,0,.16);
+  }
+
+  .tag{
+    position:absolute;
+    top:14px; right:14px;
+    background:var(--pink);
+    color:#fff;
+    font-size:12px;
+    padding:6px 12px;
+    border-radius:999px;
+    font-weight:1000;
+  }
+
+  .picon{font-size:50px}
+  .pname{font-weight:1000;margin:12px 0 6px;font-size:18px}
+  .pprice{color:var(--pink);font-weight:1000}
+
+  .qty{
+    display:flex;
+    justify-content:center;
+    gap:12px;
+    margin:14px 0;
+  }
+  .qty button{
+    width:38px;height:38px;
+    border-radius:50%;
+    border:0;
+    font-size:20px;
+    font-weight:1000;
+    background:#eee;
+    cursor:pointer;
+  }
+
+  .add{
+    width:100%;
+    padding:14px;
+    border-radius:16px;
+    border:0;
+    font-weight:1000;
+    cursor:pointer;
+    background:linear-gradient(135deg,var(--pink),var(--blue));
+  }
+
+  /* ===== نموذج العميل ===== */
+  .form{
+    margin-top:26px;
+    background:rgba(255,255,255,.8);
+    border-radius:var(--r);
+    padding:18px;
+    box-shadow:var(--shadow);
+  }
+
+  .form h2{margin:0 0 12px;font-size:18px}
+  .fields{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
+  }
+
+  .field{
+    display:grid;
+    gap:6px;
+  }
+
+  label{
+    font-weight:900;
+    font-size:14px;
+  }
+
+  input, textarea{
+    padding:12px 12px;
+    border-radius:16px;
+    border:1px solid rgba(0,0,0,.10);
+    background:#fff;
+    font-family:inherit;
+    outline:none;
+  }
+  textarea{min-height:90px;resize:vertical}
+  .full{grid-column:1/-1}
+
+  /* ===== السلة ===== */
+  .cart{
+    margin-top:18px;
+    background:#fff;
+    border-radius:var(--r);
+    padding:18px;
+    box-shadow:var(--shadow);
+  }
+
+  .cartHead{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    flex-wrap:wrap;
+  }
+
+  .cartHead h2{margin:0;font-size:18px}
+  .clearBtn{
+    border:0;
+    cursor:pointer;
+    border-radius:14px;
+    padding:10px 12px;
+    font-weight:1000;
+    background:rgba(255,79,163,.12);
+  }
+
+  .cart-item{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    margin-top:12px;
+    font-weight:800;
+    border-top:1px dashed rgba(0,0,0,.12);
+    padding-top:10px;
+  }
+
+  .cart-total{
+    margin-top:12px;
+    font-weight:1000;
+    text-align:center;
+  }
+
+  .sendRow{
+    margin-top:14px;
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+  }
+
+  .sendRow .sendBtn{
+    flex:1;
+    background:linear-gradient(135deg,#25d366,var(--blue));
+  }
+
+  /* ===== واتساب ===== */
+  .wa-float{
+    position:fixed;
+    bottom:90px;left:20px;
+    background:#25d366;
+    color:#fff;
+    border-radius:50px;
+    padding:14px 18px;
+    font-weight:1000;
+    text-decoration:none;
+    box-shadow:0 16px 34px rgba(0,0,0,.25);
+    z-index:999;
+  }
+
+  /* ===== شريط الجوال ===== */
+  .mobile-bar{
+    position:fixed;
+    bottom:0;left:0;right:0;
+    background:#fff;
+    box-shadow:0 -8px 24px rgba(0,0,0,.15);
+    padding:14px 16px;
+    z-index:1000;
+    display:none;
+  }
+  .mobile-bar button{
+    width:100%;
+    border:0;
+    padding:14px;
+    border-radius:18px;
+    font-weight:1000;
+    cursor:pointer;
+    background:linear-gradient(135deg,#25d366,var(--blue));
+  }
+
+  /* ===== تحسين الجوال ===== */
+  @media(max-width:950px){
+    .side,.bg{display:none}
+    .nav{display:none}
+    .mobile-bar{display:block}
+    .fields{grid-template-columns:1fr}
+    h1{font-size:24px}
+    main{padding-bottom:190px}
+  }
+</style>
+</head>
+
+<body>
+
+<!-- زخارف -->
+<div class="bg left"></div>
+<div class="bg right"></div>
+
+<!-- مزايا -->
+<div class="side left">
+  <div>✅ منتجات منزلية</div>
+  <div>🎁 تغليف أنيق</div>
+  <div>💬 طلب مباشر</div>
+</div>
+
+<div class="side right">
+  <div>🚚 توصيل سريع</div>
+  <div>⭐ جودة عالية</div>
+  <div>📦 تجهيز يومي</div>
+</div>
+
+<!-- الشريط العلوي -->
+<header class="gh-header">
+  <div class="inner">
+    <div class="brand">
+      <div class="logo" aria-hidden="true"></div>
+      <span>غريبة وهيل</span>
+    </div>
+
+    <nav class="nav" aria-label="روابط">
+      <a href="#products">المنتجات</a>
+      <a href="#customer">بيانات العميل</a>
+      <a href="#cartSection">السلة</a>
+    </nav>
+
+    <div class="icons">
+      <button class="iconBtn" type="button" onclick="scrollToCart()">
+        🛒 <span class="badgeCount" id="cartCount">0</span>
+      </button>
+
+      <button class="iconBtn" type="button" onclick="openWhatsAppGeneral()">
+        💬 واتساب
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <h1>اطلب الآن… وسنرسلها لك بعناية ✨</h1>
+  <p>اختر منتجاتك وحدد الكميات، ثم أرسل الطلب كـ <b>فاتورة منسقة</b> عبر واتساب.</p>
+
+  <!-- المنتجات -->
+  <section id="products">
+    <h2 style="margin:18px 0 0;">منتجاتنا 🍽️</h2>
+
+    <div class="grid">
+      <div class="card">
+        <span class="tag">⭐ مميز</span>
+        <div class="picon">🍪</div>
+        <div class="pname">حلا الغربية</div>
+        <div class="pprice">25 ر.س</div>
+        <div class="qty">
+          <button onclick="changeQty('hala',-1)">−</button>
+          <span id="qty-hala" style="min-width:24px;font-weight:1000;">1</span>
+          <button onclick="changeQty('hala',1)">+</button>
+        </div>
+        <button class="add" onclick="addToCart('حلا الغربية',25,'hala')">إضافة للسلة</button>
+      </div>
+
+      <div class="card">
+        <div class="picon">🍯</div>
+        <div class="pname">الحيسة المدينية</div>
+        <div class="pprice">30 ر.س</div>
+        <div class="qty">
+          <button onclick="changeQty('haysa',-1)">−</button>
+          <span id="qty-haysa" style="min-width:24px;font-weight:1000;">1</span>
+          <button onclick="changeQty('haysa',1)">+</button>
+        </div>
+        <button class="add" onclick="addToCart('الحيسة المدينية',30,'haysa')">إضافة للسلة</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- بيانات العميل -->
+  <section class="form" id="customer">
+    <h2>بيانات العميل (للفاتورة)</h2>
+    <div class="fields">
+      <div class="field">
+        <label for="cName">الاسم</label>
+        <input id="cName" placeholder="مثال: محمد" />
+      </div>
+
+      <div class="field">
+        <label for="cPhone">الجوال</label>
+        <input id="cPhone" placeholder="05xxxxxxxx" />
+      </div>
+
+      <div class="field">
+        <label for="cCity">المدينة</label>
+        <input id="cCity" placeholder="مثال: المدينة" />
+      </div>
+
+      <div class="field">
+        <label for="cDistrict">الحي</label>
+        <input id="cDistrict" placeholder="مثال: العزيزية" />
+      </div>
+
+      <div class="field full">
+        <label for="cAddress">العنوان المختصر</label>
+        <input id="cAddress" placeholder="مثال: قرب مسجد… / شارع…" />
+      </div>
+
+      <div class="field full">
+        <label for="cNotes">ملاحظات</label>
+        <textarea id="cNotes" placeholder="مثال: بدون مكسرات / التسليم مساءً..."></textarea>
+      </div>
+    </div>
+  </section>
+
+  <!-- السلة -->
+  <section class="cart" id="cartSection">
+    <div class="cartHead">
+      <h2>🛒 سلة الطلب</h2>
+      <button class="clearBtn" type="button" onclick="clearCart()">تفريغ السلة</button>
+    </div>
+
+    <div id="cartBox" style="margin-top:8px;"></div>
+    <div id="total" class="cart-total">السلة فارغة</div>
+
+    <div class="sendRow">
+      <button class="add sendBtn" onclick="sendWhatsAppInvoice()">
+        إرسال الفاتورة عبر واتساب
+      </button>
+    </div>
+
+    <p style="margin-top:10px;color:#666;font-weight:800;">
+      💡 سيتم إرسال رسالة منسقة (فاتورة) جاهزة للإرسال في واتساب.
+    </p>
+  </section>
+</main>
+
+<!-- زر واتساب عائم -->
+<a class="wa-float" href="javascript:void(0)" onclick="openWhatsAppGeneral()">💬 واتساب</a>
+
+<!-- شريط الجوال -->
+<div class="mobile-bar">
+  <button onclick="sendWhatsAppInvoice()">إرسال الفاتورة عبر واتساب</button>
+</div>
+
+<script>
+  /* ========= إعدادات ========= */
+  const WHATSAPP_NUMBER = "966541888893"; // عدّل الرقم هنا
+
+  const qty = { hala: 1, haysa: 1 };
+  let cart = [];
+
+  function changeQty(key, delta){
+    qty[key] = Math.max(1, qty[key] + delta);
+    document.getElementById("qty-" + key).textContent = qty[key];
+  }
+
+  function addToCart(name, price, key){
+    cart.push({ name, price, q: qty[key] });
+    renderCart();
+    toast("تمت الإضافة للسلة ✅");
+  }
+
+  function clearCart(){
+    cart = [];
+    renderCart();
+    toast("تم تفريغ السلة ✅");
+  }
+
+  function formatCurrency(n){
+    return `${n} ر.س`;
+  }
+
+  function renderCart(){
+    const box = document.getElementById("cartBox");
+    const totalEl = document.getElementById("total");
+    const countEl = document.getElementById("cartCount");
+
+    if(!cart.length){
+      box.innerHTML = "";
+      totalEl.textContent = "السلة فارغة";
+      countEl.textContent = "0";
+      return;
+    }
+
+    let total = 0;
+    box.innerHTML = cart.map(i=>{
+      const line = i.price * i.q;
+      total += line;
+      return `
+        <div class="cart-item">
+          <span>${i.name} × ${i.q}</span>
+          <span>${formatCurrency(line)}</span>
+        </div>
+      `;
+    }).join("");
+
+    totalEl.textContent = `الإجمالي: ${formatCurrency(total)}`;
+    countEl.textContent = String(cart.length);
+  }
+
+  function getCustomerData(){
+    const name = (document.getElementById("cName").value || "").trim();
+    const phone = (document.getElementById("cPhone").value || "").trim();
+    const city = (document.getElementById("cCity").value || "").trim();
+    const district = (document.getElementById("cDistrict").value || "").trim();
+    const address = (document.getElementById("cAddress").value || "").trim();
+    const notes = (document.getElementById("cNotes").value || "").trim();
+
+    return { name, phone, city, district, address, notes };
+  }
+
+  function buildInvoiceMessage(){
+    const c = getCustomerData();
+
+    // رقم فاتورة بسيط (للعرض فقط)
+    const invoiceNo = "GW-" + Date.now().toString().slice(-6);
+    const now = new Date();
+    const dateStr = now.toLocaleDateString("ar-SA");
+    const timeStr = now.toLocaleTimeString("ar-SA", {hour:"2-digit", minute:"2-digit"});
+
+    let total = 0;
+    let items = "";
+    cart.forEach((i, idx) => {
+      const line = i.price * i.q;
+      total += line;
+      items += `${idx+1}) ${i.name} × ${i.q} = ${formatCurrency(line)}\n`;
+    });
+
+    const customerBlock =
+`👤 بيانات العميل:
+- الاسم: ${c.name || "—"}
+- الجوال: ${c.phone || "—"}
+- المدينة: ${c.city || "—"}
+- الحي: ${c.district || "—"}
+- العنوان: ${c.address || "—"}
+- ملاحظات: ${c.notes || "—"}`;
+
+    const invoice =
+`🧾 *فاتورة طلب* — غريبة وهيل
+رقم الفاتورة: ${invoiceNo}
+التاريخ: ${dateStr} — ${timeStr}
+
+${customerBlock}
+
+🛍️ تفاصيل الطلب:
+${items}
+💰 الإجمالي: ${formatCurrency(total)}
+
+✅ فضلاً أكد الطلب ووقت/مكان التسليم.`;
+
+    return invoice;
+  }
+
+  function sendWhatsAppInvoice(){
+    if(!cart.length){
+      alert("السلة فارغة ❌");
+      return;
+    }
+
+    const invoice = buildInvoiceMessage();
+    const url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(invoice);
+    window.open(url, "_blank");
+  }
+
+  function openWhatsAppGeneral(){
+    const msg = "السلام عليكم، أرغب بالطلب من متجر غريبة وهيل";
+    window.open("https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(msg), "_blank");
+  }
+
+  function scrollToCart(){
+    document.getElementById("cartSection").scrollIntoView({ behavior:"smooth" });
+  }
+
+  function toast(text){
+    const t = document.createElement("div");
+    t.textContent = text;
+    t.style.position="fixed";
+    t.style.bottom="110px";
+    t.style.right="20px";
+    t.style.background="rgba(255,255,255,.92)";
+    t.style.border="1px solid rgba(0,0,0,.12)";
+    t.style.padding="10px 12px";
+    t.style.borderRadius="14px";
+    t.style.boxShadow="0 14px 30px rgba(0,0,0,.15)";
+    t.style.fontWeight="900";
+    t.style.zIndex="2000";
+    document.body.appendChild(t);
+    setTimeout(()=>{ t.remove(); }, 1200);
+  }
+
+  // أول عرض
+  renderCart();
+</script>
+
+</body>
+</html>
+<div id="site-header"></div>
+
+<script>
+  fetch('header.html')
+    .then(res => res.text())
+    .then(html => {
+      document.getElementById('site-header').innerHTML = html;
+    });
+</script>
